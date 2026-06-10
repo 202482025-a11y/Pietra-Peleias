@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br"></html>
+<head>
+    <meta charset="UTF-8">
+<title>Planeta Pet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🐾 Planeta Pet</h1>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="login.html">Login</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="agendamento.html">Agendamento</a>
+        <a href="faleconosco.html">Fale Conosco</a>
+        <a href="perfil.html">Perfil</a>
+    </nav>
+
+    <div id="painelUsuario"></div>
+
+</header>
+
+<section class="banner">
+    <img src="imagens/banner-pet.png" class="banner-img" alt="Planeta Pet">
+</section>
+
+<section class="bem-vindo">
+
+    <h2>Bem-vindo à Planeta Pet</h2>
+
+    <p>
+        <br>
+        Cuidamos do seu pet com amor, carinho e dedicação.
+        Nossa missão é garantir a saúde e o bem-estar do seu melhor amigo.
+    </p>
+
+    <a href="agendamento.html" class="botao">
+        Agende um Horário
+    </a>
+
+</section>
+
+<section class="servicos">
+
+    <h2>Nossos Serviços</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🩺 Consultas</h3>
+            <p>Atendimento veterinário especializado para cães e gatos.</p>
+        </div>
+
+        <div class="card">
+            <h3>🏥 Cirurgias</h3>
+            <p>Procedimentos realizados por profissionais qualificados.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔬 Exames</h3>
+            <p>Diagnósticos precisos para garantir a saúde do seu pet.</p>
+        </div>
+
+        <div class="card">
+            <h3>🚑 Emergências</h3>
+            <p>Atendimento de urgência quando seu pet mais precisar.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="chamada">
+    <h2>Seu Pet Merece o Melhor!</h2>
+    <p>Entre em contato e agende uma visita.</p>
+</section>
+
+<footer>
+    <p>© 2026 Planeta Pet - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+let usuario = localStorage.getItem("usuarioLogado");
+
+if (usuario) {
+
+    let dados = JSON.parse(localStorage.getItem(usuario));
+
+    document.getElementById("painelUsuario").innerHTML = `
+        <p style="margin-top:10px;">
+            👋 Bem-vindo(a), <strong>${dados.nomeCliente}</strong>
+            | 🐶 Pet: <strong>${dados.nomePet}</strong>
+        </p>
+
+        <button onclick="sair()" style="
+            width:auto;
+            padding:8px 15px;
+            margin-top:10px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            background:#ffffff;
+            color:#00B8D4;
+            font-weight:bold;
+        ">
+            Sair
+        </button>
+    `;
+
+    let links = document.querySelectorAll("nav a");
+
+    links.forEach(link => {
+        if (link.innerText === "Login") {
+            link.style.display = "none";
+        }
+    });
+}
+
+function sair() {
+    localStorage.removeItem("usuarioLogado");
+    window.location.reload();
+}
+</script>
+
+</body>
+</html>

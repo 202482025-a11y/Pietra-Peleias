@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Agendamento</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="index.html" class="voltar">⬅ Voltar</a>
+
+<div class="container">
+
+<h1>Agende um Horário</h1>
+
+<form onsubmit="agendar(event)">
+
+<input id="nomeCliente" type="text" placeholder="Nome do Cliente" required>
+
+<input id="nomePet" type="text" placeholder="Nome do Pet" required>
+
+<input id="data" type="date" required>
+
+<input id="horario" type="time" required>
+
+<button type="submit">Agendar</button>
+
+</form>
+
+</div>
+
+<script>
+function agendar(event) {
+    event.preventDefault();
+
+    let usuarioLogado = localStorage.getItem("usuarioLogado");
+
+    if (!usuarioLogado) {
+        alert("Faça login primeiro!");
+        return;
+    }
+
+    let dados = JSON.parse(localStorage.getItem(usuarioLogado));
+
+    dados.dataAgendamento = document.getElementById("data").value;
+    dados.horarioAgendamento = document.getElementById("horario").value;
+
+    localStorage.setItem(usuarioLogado, JSON.stringify(dados));
+
+    alert("Agendamento realizado com sucesso!");
+
+    window.location.href = "perfil.html";
+}
+</script>
+
+</body>
+</html>

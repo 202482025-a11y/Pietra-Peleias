@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Painel do Cliente</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+.header {
+  background-color: #00B8D4;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+.card {
+  background: white;
+  width: 700px;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.section {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.box {
+  flex: 1;
+  min-width: 200px;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+h3 {
+  margin-top: 0;
+  color: #63e0ff;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+  background: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6bdafc;
+}
+
+.info p {
+  margin: 8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Painel do Cliente 🐶👤</h1>
+</div>
+
+<div class="container">
+
+  <div class="card">
+
+    <div class="section">
+
+      <!-- CLIENTE -->
+      <div class="box">
+        <h3>Cliente</h3>
+        <div class="info">
+          <p><strong>Nome:</strong> <span id="nomeCliente"></span></p>
+        </div>
+      </div>
+
+      <!-- PET -->
+      <div class="box">
+        <h3>Pet</h3>
+        <div class="info">
+          <p><strong>Nome:</strong> <span id="nomePet"></span></p>
+          <p><strong>Idade:</strong> <span id="idadePet"></span> anos</p>
+          <p><strong>Raça:</strong> <span id="racaPet"></span></p>
+        </div>
+      </div>
+
+    </div>
+
+    <br>
+
+    <!-- AGENDAMENTO -->
+    <div class="box">
+      <h3>Agendamento</h3>
+
+      <div class="info">
+        <p><strong>Data:</strong> <span id="dataAgendamento">Nenhum</span></p>
+        <p><strong>Horário:</strong> <span id="horarioAgendamento">Nenhum</span></p>
+      </div>
+    </div>
+
+    <button onclick="sair()">Sair</button>
+    <a href="index.html" class="voltar">Voltar</a>
+
+  </div>
+
+</div>
+
+<script>
+let usuario = localStorage.getItem("usuarioLogado");
+
+if (!usuario) {
+  alert("Você precisa fazer login!");
+  window.location.href = "login.html";
+}
+
+let dados = JSON.parse(localStorage.getItem(usuario));
+
+document.getElementById("nomeCliente").innerText = dados.nomeCliente;
+document.getElementById("nomePet").innerText = dados.nomePet;
+document.getElementById("idadePet").innerText = dados.idadePet;
+document.getElementById("racaPet").innerText = dados.racaPet;
+
+// AGENDAMENTO
+document.getElementById("dataAgendamento").innerText =
+    dados.dataAgendamento || "Não agendado";
+
+document.getElementById("horarioAgendamento").innerText =
+    dados.horarioAgendamento || "Não agendado";
+
+function sair() {
+  localStorage.removeItem("usuarioLogado");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro</title>
+   <link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  height: 100vh;
+  display: flex;
+}
+
+.left {
+    flex: 1;
+    overflow: hidden;
+}
+
+.left img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:#e3fbf8;
+}
+
+.form-box {
+  width: 80%;
+  max-width: 350px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+a {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="left">
+  <img src="imagens/logo-pet.png" alt="Planeta Pet" class="logo-pet">
+</div>
+
+<div class="right">
+  <div class="form-box">
+
+    <h2>Criar conta</h2>
+
+<<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  height: 100vh;
+  display: flex;
+}
+
+.left {
+  flex: 1;
+  overflow: hidden;
+}
+
+.left img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e3fbf8;
+}
+
+.form-box {
+  width: 80%;
+  max-width: 350px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #00B8D4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+a {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="left">
+  <img src="imagens/logo-pet.png" alt="Planeta Pet">
+</div>
+
+<div class="right">
+  <div class="form-box">
+
+```
+<h2>Criar Conta</h2>
+
+<form action="salvar.php" method="POST">
+
+  <input type="text" name="nomeCliente" placeholder="Nome do cliente" required>
+
+  <input type="text" name="nomePet" placeholder="Nome do pet" required>
+
+  <input type="number" name="idadePet" placeholder="Idade do pet" required>
+
+  <input type="text" name="racaPet" placeholder="Raça do pet" required>
+
+  <input type="password" name="senha" placeholder="Senha" required>
+
+  <input type="password" name="confirmarSenha" placeholder="Confirmar senha" required>
+
+  <button type="submit">Cadastrar</button>
+
+</form>
+
+<a href="login.html">Já tem conta? Entrar</a>
+
+
+  </div>
+</div>
+
+</body>
+</html>
+
+
+  </div>
+</div>
+
+<script>
+function cadastrar() {
+  let senha = document.getElementById("senha").value;
+  let confirmar = document.getElementById("confirmarSenha").value;
+
+  if (senha !== confirmar) {
+    alert("As senhas não coincidem!");
+    return;
+  }
+
+  let cadastro = {
+    nomeCliente: document.getElementById("nomeCliente").value,
+    nomePet: document.getElementById("nomePet").value,
+    idadePet: document.getElementById("idadePet").value,
+    racaPet: document.getElementById("racaPet").value,
+    senha: senha
+  };
+
+  localStorage.setItem(cadastro.nomeCliente, JSON.stringify(cadastro));
+
+  alert("Cadastro realizado com sucesso!");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
